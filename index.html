@@ -51,7 +51,7 @@ button{font:inherit;cursor:pointer}
 .part{position:absolute;bottom:-12px;border-radius:50%;background:#ffd36a;box-shadow:0 0 8px 2px rgba(255,210,110,.75);opacity:0;animation:subir var(--t,12s) linear var(--d,0s) infinite}
 @keyframes subir{0%{transform:translateY(0);opacity:0}10%{opacity:.7}80%{opacity:.45}100%{transform:translateY(-108vh);opacity:0}}
 /* estela de luz dorada que se dibuja alrededor del mensaje en la fase 3 */
-.portada-estela{position:absolute;left:2%;top:21%;width:96%;height:39%;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+.portada-estela{position:absolute;left:2%;top:18%;width:96%;height:39%;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
 .portada-estela path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease)}
 .portada-estela.on{opacity:.75}
 .portada-estela.on path{stroke-dashoffset:0}
@@ -65,12 +65,15 @@ button{font:inherit;cursor:pointer}
 .subrayado{display:block;width:46%;height:10px;margin:4px auto 0}
 .subrayado.sub2{width:58%}
 /* dedicatoria y botón, al final de la secuencia */
-#c-s{position:absolute;left:0;right:0;top:49%;z-index:3;text-align:center;padding:0 18px;font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:min(5.4vw,21px);line-height:1.4;letter-spacing:.03em;white-space:pre-line;opacity:0;transition:opacity 1.2s var(--ease)}#c-s-txt{background:linear-gradient(180deg,#fff0b8,#e8c56b 55%,#cfa14e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,205,100,.45)) drop-shadow(0 1px 2px rgba(0,0,0,.5))}@media (min-width:700px){#c-s{top:51.8%;font-size:17px;line-height:1.3}}
+#c-s{position:absolute;left:0;right:0;top:56.5%;z-index:3;text-align:center;padding:0 18px;font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:min(4.9vw,19px);line-height:1.3;letter-spacing:.03em;white-space:pre-line;opacity:0;transition:opacity 1.2s var(--ease)}#c-s-txt{background:linear-gradient(180deg,#fff0b8,#e8c56b 55%,#cfa14e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,205,100,.45)) drop-shadow(0 1px 2px rgba(0,0,0,.5))}@media (min-width:700px){#c-s{top:56.5%;font-size:17px;line-height:1.3}}
 #c-s.on{opacity:.95}
 #open{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);z-index:4;white-space:nowrap;opacity:0;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 #open.on{opacity:1}
 #open:hover{transform:translateX(-50%) translateY(-2px) scale(1.02)}
 #open:active{transform:translateX(-50%) scale(.97)}
+/* botón de portada en dorado sólido y uniforme: el degradado animado de .btn
+   partía el botón en dos mitades (pálido/dorado) en el teléfono de LE */
+#open{background:#e8c56b;background-image:none;animation:none}
 .opening .portada-msg,.opening #c-s,.opening #open{opacity:0!important;filter:blur(8px);transition:opacity .7s var(--ease),filter .7s var(--ease)}
 /* fondo WebGL: aurora orgánica */
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
