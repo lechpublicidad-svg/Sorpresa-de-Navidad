@@ -81,7 +81,6 @@ button{font:inherit;cursor:pointer}
 @keyframes sec-in{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @supports (animation-timeline: view()){
  #sepg{animation:sec-in .9s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 55%}
- .car{animation:sec-in .9s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 40%}
  .close{animation:sec-in .9s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 35%}
 }
 /* bento de cierre */
@@ -92,8 +91,8 @@ button{font:inherit;cursor:pointer}
 .tile.off{opacity:.55}
 .tile.off b{color:rgba(232,197,107,.5)}
 /* microinteracciones: respuesta al toque y foco visible */
-.btn:active,.car-btn:active,.dot:active,.ib:active,.tile:active{transform:scale(.94)}
-.btn:focus-visible,.car-btn:focus-visible,.dot:focus-visible,.tile:focus-visible,.ib:focus-visible{outline:2px solid var(--oro2);outline-offset:3px}
+.btn:active,.dot:active,.ib:active,.tile:active{transform:scale(.94)}
+.btn:focus-visible,.dot:focus-visible,.tile:focus-visible,.ib:focus-visible{outline:2px solid var(--oro2);outline-offset:3px}
 /* transiciones de vista (visor) */
 #vi{view-transition-name:visor-foto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
@@ -109,11 +108,11 @@ button{font:inherit;cursor:pointer}
 /* (caja de la portada eliminada en la v6: una sola acción clara, el botón) */
 
 /* polaroids que salen de la caja: arco suave con sobreimpulso */
-.fly{position:fixed;left:0;top:0;width:clamp(96px,27vw,150px);background:#f6ecd3;padding:5px 5px 20px;z-index:20;box-shadow:0 20px 40px rgba(0,0,0,.5);opacity:0;animation:flyup 1.4s var(--dl) var(--spring) both}
-.fly img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%}
-@keyframes flyup{0%{opacity:0;transform:translate(calc(var(--x0) - 50%),calc(var(--y0) - 50%)) scale(.12) rotate(0)}18%{opacity:1}100%{opacity:1;transform:translate(calc(var(--x1) - 50%),calc(var(--y1) - 50%)) scale(1) rotate(var(--r))}}
-.fly.out{animation:flyout 1s var(--ease) forwards}
-@keyframes flyout{from{opacity:1;transform:translate(calc(var(--x1) - 50%),calc(var(--y1) - 50%)) rotate(var(--r))}to{opacity:0;transform:translate(calc(var(--x1) - 50%),calc(var(--y1) - 50% - 60px)) scale(1.4) rotate(var(--r))}}
+
+
+
+
+
 /* revelación */
 #reveal{position:relative;z-index:6;display:none;padding:clamp(70px,12vh,120px) 18px 100px;text-align:center}
 #reveal.in{animation:revIn .9s var(--ease) both}
@@ -131,36 +130,36 @@ button{font:inherit;cursor:pointer}
 .sep:after{transform:scaleX(-1)}
 /* carrusel: foto grande, miniaturas para elegir, sin sorpresas */
 #gal{position:relative;max-width:640px;margin:0 auto;outline-offset:6px}
-.stage-foto{position:relative}
-.frame{position:relative;padding:8px;background:linear-gradient(145deg,#f6ecd3,#d9c08a);border-radius:10px;box-shadow:0 30px 60px -18px rgba(0,0,0,.8),0 0 0 1px rgba(232,197,107,.5),0 0 44px rgba(232,197,107,.16);transition:transform .3s var(--ease),box-shadow .3s var(--ease);overflow:hidden}
-.frame:before,.frame:after{content:"";position:absolute;width:22px;height:22px;border:2px solid var(--oro);z-index:3;pointer-events:none}
-.frame:before{left:4px;top:4px;border-right:0;border-bottom:0}
-.frame:after{right:4px;bottom:4px;border-left:0;border-top:0}
-.frame img{display:block;width:100%;height:auto;border-radius:4px}
-.frame .sh{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none;z-index:2}
-.frame:hover .sh{animation:swp 1s var(--ease)}
-@keyframes swp{to{transform:translateX(120%)}}
-.foto-grande{cursor:default;touch-action:pan-y;transition:transform .35s var(--ease)}
-.foto-grande img{aspect-ratio:4/5;object-fit:cover;object-position:center 20%;transition:opacity .35s var(--ease)}
-.foto-grande img.fade{opacity:0}
-.car-btn{position:absolute;top:50%;margin-top:-24px;z-index:3;width:48px;height:48px;border-radius:50%;border:1px solid rgba(232,197,107,.7);background:rgba(11,4,7,.55);color:var(--oro2);font-size:26px;line-height:1;backdrop-filter:blur(8px);transition:transform .3s var(--spring),background .3s var(--ease),color .3s var(--ease)}
-.car-btn:hover{transform:scale(1.12);background:rgba(232,197,107,.92);color:#2a0a10}
-.car-btn:active{transform:scale(.95)}
-.car-btn.prev{left:10px}
-.car-btn.next{right:10px}
-.foto-nombre{font:italic 500 22px "Cormorant Garamond",serif;color:var(--oro);text-align:center;margin-top:14px}
-.foto-acciones{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.dlb{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;min-height:42px;border-radius:999px;border:1px solid var(--oro);background:rgba(11,4,7,.5);color:var(--oro2);font:400 11px Jost;letter-spacing:.16em;backdrop-filter:blur(6px);transition:.25s var(--ease)}
-.dlb:hover{background:var(--oro);color:#2a0a10}
-.dlb:active{transform:scale(.97)}
-.foto-acciones .dlb{width:auto;min-width:168px}
-.ver-grande{background:var(--oro);color:#2a0a10}
-.car-nav{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
-#carCount{font-size:22px;color:var(--oro);letter-spacing:.06em}
-.thumbs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;max-width:520px}
-.thumb{width:64px;height:80px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#1c030a;opacity:.55;transition:.3s var(--ease);cursor:pointer;touch-action:manipulation}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.thumb.on{border-color:var(--oro);opacity:1;box-shadow:0 0 12px rgba(232,197,107,.5);transform:scale(1.06)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* cierre y pie */
 .close{margin-top:clamp(70px,12vh,110px)}.heart{width:60px;margin:0 auto 22px;animation:hb 1.8s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(232,197,107,.8))}@keyframes hb{10%,50%{transform:scale(1.15)}30%,70%{transform:none}}
 .close p{font-size:clamp(24px,5.6vw,34px);line-height:1.3;max-width:620px;margin:0 auto;text-wrap:balance}.close .btn{margin-top:36px}.close p.cred{margin-top:56px;font-size:9px;letter-spacing:.1em;color:rgba(255,255,255,.3);white-space:nowrap;text-align:center}
@@ -179,22 +178,62 @@ button{font:inherit;cursor:pointer}
 /* aviso (toast) */
 #toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);z-index:80;background:var(--oro);color:#2a0a10;padding:12px 22px;border-radius:999px;font-weight:500;opacity:0;transition:.4s;pointer-events:none;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media(min-width:900px){.car-btn{width:56px;height:56px;font-size:30px;margin-top:-28px}}
+
 /* que todo quepa en el pantallazo del celular (390x844) y en escritorio */
-.foto-grande img{max-height:52vh}
+
 @media (max-width:640px){
  .sep{margin:34px auto 18px}
- .foto-grande img{max-height:44vh}
- .foto-nombre{margin-top:10px;font-size:20px}
- .foto-acciones{margin-top:8px}
- .foto-acciones .dlb{min-height:40px;padding:8px 14px}
- .car-nav{margin-top:12px;gap:6px}
- .thumbs{gap:6px}
- .thumb{width:60px;height:74px}
- #carCount{font-size:20px}
- .car-btn{width:42px;height:42px;margin-top:-21px;font-size:22px}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;scroll-behavior:auto!important}.w{opacity:1;transform:none;filter:none}.slide{opacity:1;transform:none}.frame img{filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important;scroll-behavior:auto!important}.w{opacity:1;transform:none;filter:none}.slide{opacity:1;transform:none}}
+
+/* ---- v7.2 · tres diapositivas: portada, tarjeta y mosaico ---- */
+/* dedicatoria: solo el nombre, más grande, con un brillo dorado que respira despacio */
+#c-s{font-size:min(6.4vw,24px)}
+@media (min-width:700px){#c-s{font-size:24px}}
+#c-s.on #c-s-txt{animation:respiraDed 4.5s ease-in-out 1s infinite}
+@keyframes respiraDed{0%,100%{filter:drop-shadow(0 0 12px rgba(255,205,100,.45)) drop-shadow(0 1px 2px rgba(0,0,0,.5))}50%{filter:drop-shadow(0 0 24px rgba(255,215,130,.9)) drop-shadow(0 1px 2px rgba(0,0,0,.5))}}
+/* botón pequeño de la portada: abre la tarjeta */
+#open{white-space:normal;text-align:center;max-width:84%;padding:12px 20px;min-height:46px;font-size:12.5px;letter-spacing:.06em;line-height:1.4}
+/* diapositiva 2: la tarjeta, a pantalla completa y sin recortes */
+#tarjeta{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:radial-gradient(120% 100% at 50% 0%,#3d050f 0%,#1a0208 60%,#0b0205 100%);opacity:0;transition:opacity .9s var(--ease)}
+#tarjeta.in{display:flex}
+#tarjeta.vis{opacity:1}
+.tarjeta-marco{position:relative;height:100svh;width:min(100vw,56.25svh);container-type:size;box-shadow:0 0 60px rgba(0,0,0,.65);transform:scale(.965);opacity:.55;transition:transform 1.15s var(--ease),opacity 1.15s var(--ease)}
+#tarjeta.vis .tarjeta-marco{transform:none;opacity:1}
+.tarjeta-img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tarjeta-brillo{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.tarjeta-brillo:before{content:"";position:absolute;inset:-30% -70%;background:linear-gradient(115deg,transparent 44%,rgba(255,240,184,.13) 50%,transparent 56%);animation:brilloTarjeta 8s ease-in-out infinite}
+@keyframes brilloTarjeta{0%,100%{transform:translateX(-22%)}50%{transform:translateX(22%)}}
+.tarjeta-chispas{position:absolute;inset:0;pointer-events:none;z-index:1}
+.tarjeta-chispas i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px 2px rgba(255,210,110,.8);opacity:0;animation:chispaTarjeta 5.5s ease-in-out var(--d,0s) infinite}
+@keyframes chispaTarjeta{0%,100%{opacity:0}30%{opacity:.9}55%{opacity:.15}}
+.mano-parche{position:absolute;left:79.5%;top:82.2%;width:18%;height:11%;background:radial-gradient(ellipse at center,#8c0001 52%,rgba(140,0,1,0) 76%);pointer-events:none;z-index:2}
+.mano-tapa{position:absolute;left:83.5%;top:84.1%;width:9.5%;aspect-ratio:1/1.15;z-index:2;pointer-events:none;animation:toqueMano 1.9s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,210,110,.65))}
+.mano-tapa svg{width:100%;height:100%;display:block}
+@keyframes toqueMano{0%,100%{transform:translateY(0)}35%{transform:translateY(-7%)}55%{transform:translateY(1.5%)}}
+.pill-btn{position:absolute;left:4.8%;top:80.4%;width:90.4%;height:13%;border:0;border-radius:999px;background:transparent;color:#fff8dd;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;padding:0;animation:pillPulso 2.8s ease-in-out infinite}
+.pill-btn span{font:500 14px Jost,system-ui,sans-serif;font-size:3.4cqw;letter-spacing:.03em;text-shadow:0 1px 8px rgba(0,0,0,.5);white-space:nowrap}
+@keyframes pillPulso{0%,100%{box-shadow:0 0 0 0 rgba(255,210,110,0);transform:scale(1)}50%{box-shadow:0 0 26px 7px rgba(255,210,110,.45);transform:scale(1.012)}}
+/* diapositiva 3: el mosaico sobre el fondo de luces */
+#galBg{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;background-repeat:no-repeat;display:none}
+#galBg.on{display:block}
+#reveal{padding-top:clamp(24px,4vh,48px)}
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto;padding:0 14px;position:relative;z-index:1}
+.mosaico .tile-foto{position:relative;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#1c030a;box-shadow:0 0 0 1px rgba(232,197,107,.55),0 14px 30px rgba(0,0,0,.55);transition:transform .3s var(--spring),box-shadow .3s var(--ease)}
+.mosaico .tile-foto:hover{transform:scale(1.02);box-shadow:0 0 0 1px rgba(232,197,107,.9),0 18px 36px rgba(0,0,0,.6),0 0 30px rgba(232,197,107,.25)}
+.mosaico .tile-foto:active{transform:scale(.97)}
+.mosaico .tile-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.mosaico .tile-foto.big{grid-column:1/-1;aspect-ratio:16/10}
+.mosaico .tile-foto:not(.big){aspect-ratio:4/5}
 </style>
 </head>
 <body class="pre">
@@ -218,19 +257,21 @@ button{font:inherit;cursor:pointer}
  </div>
 </main>
 
-<section id="reveal">
- <div class="card" id="card"><p class="serif l2" id="r-l"></p><p class="txt" id="r-x"></p></div>
- <div class="sep" id="sepg">✦</div>
- <div class="car" id="gal" tabindex="0" aria-label="Carrusel de fotografías">
-  <div class="stage-foto" id="stageFoto">
-   <div class="frame foto-grande" id="fotoGrande"><img id="bigImg" alt="Fotografía 1" draggable="false"><i class="sh"></i></div>
-   <button class="car-btn prev" id="carPrev" aria-label="Foto anterior">‹</button>
-   <button class="car-btn next" id="carNext" aria-label="Foto siguiente">›</button>
-  </div>
-  <p class="foto-nombre serif" id="fotoNombre">Recuerdo 01</p>
-  <div class="foto-acciones"><button class="dlb" id="dlBig">DESCARGAR</button><button class="dlb ver-grande" id="verGrande">VER GRANDE</button></div>
-  <div class="car-nav"><span id="carCount" class="serif">1 / 7</span><div class="thumbs" id="thumbs" role="tablist" aria-label="Elegir foto"></div></div>
+<section id="tarjeta" aria-label="Tarjeta">
+ <div class="tarjeta-marco" id="tarjetaMarco">
+  <img class="tarjeta-img" id="tarjetaImg" src="tarjeta-andrea.jpg" alt="Tarjeta" draggable="false">
+  <div class="tarjeta-brillo" aria-hidden="true"></div>
+  <div class="tarjeta-chispas" id="tarjetaChispas" aria-hidden="true"></div>
+  <div class="mano-parche" aria-hidden="true"></div>
+  <div class="mano-tapa" aria-hidden="true"><svg viewBox="0 0 24 24"><g fill="#ffd36a"><rect x="10.6" y="2.5" width="3" height="9.5" rx="1.5"/><rect x="8" y="10.5" width="8.6" height="10" rx="3"/><ellipse cx="7.4" cy="13.5" rx="1.8" ry="3.2" transform="rotate(-28 7.4 13.5)"/></g><path d="M8.3 2.4 Q12 -1.2 15.7 2.4" fill="none" stroke="#ffd36a" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+  <button class="pill-btn" id="pillBtn"><span id="pillTxt"></span></button>
  </div>
+</section>
+<div id="galBg" style="background-image:url('fondo-galeria.jpg')" aria-hidden="true"></div>
+
+<section id="reveal">
+ <div class="sep" id="sepg">✦</div>
+ <div class="mosaico" id="mosaico" aria-label="Mosaico de fotografías"></div>
  <div class="close" id="close"><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".6" stop-color="#e8c56b"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs><path fill="url(#hg)" d="M12 21C5 15 1 11.5 1 7.2 1 4 3.5 2 6.2 2c2.3 0 4.2 1.3 5.8 3.5C13.6 3.3 15.5 2 17.8 2 20.5 2 23 4 23 7.2 23 11.5 19 15 12 21z"/></svg><p class="serif" id="c-f"></p><div class="bento"><button type="button" class="tile" id="tileFotos"><b>7</b><span>recuerdos</span></button><button type="button" class="tile" id="tileMusica"><b>♫</b><span>La canción</span></button><button type="button" class="tile" id="tileInicio"><b>↑</b><span>Volver al inicio</span></button></div><p class="cred" id="cred"></p></div>
 </section>
 
@@ -249,26 +290,24 @@ button{font:inherit;cursor:pointer}
 /* ===================== CONFIGURACIÓN =====================
    Para crear un detalle nuevo, edita solo este bloque y el de FOTOS (al final). */
 const CONFIG = {
-  remitente: 'Andrea Chaparro',
   destinataria: 'Johana Ávila',
-  portada: { fases: ['¡Prepárate,', 'esta sorpresa', 'es para ti!'], subtitulo: 'Para: {destinataria}\nDe: {remitente}', boton: 'ABRIR MI DETALLE' },
-  revelacion: { linea: 'En esta temporada de Navidad, quiero hacerte este detalle', texto: 'He querido sorprenderte con esta linda sesión fotográfica digital, convirtiéndote en la protagonista de estas bonitas imágenes navideñas, creadas especialmente para ti. ✨' },
+  portada: { fases: ['¡Prepárate,', 'esta sorpresa', 'es para ti!'], boton: 'Toca aquí para que se abra la tarjeta de Andrea Chaparro' },
+  tarjeta: { textoPildora: 'Toca aquí para ver tu detalle' },
   cierre: { frase: 'Los mejores detalles no siempre vienen envueltos. Algunos se convierten en recuerdos para toda la vida.' },
   fotos: [ { archivo: 'recuerdo-1.png', alt: 'Fotografía 1' }, { archivo: 'recuerdo-2.png', alt: 'Fotografía 2' }, { archivo: 'recuerdo-3.png', alt: 'Fotografía 3' }, { archivo: 'recuerdo-4.png', alt: 'Fotografía 4' }, { archivo: 'recuerdo-5.png', alt: 'Fotografía 5' }, { archivo: 'recuerdo-6.png', alt: 'Fotografía 6' }, { archivo: 'recuerdo-7.png', alt: 'Fotografía 7' } ],
   credito: 'Desarrollado por @lechpublicidad / W+34610735953',
   musica: { activa: true, volumen: 0.15 },
   colores: { f1: '#4a0a18', f2: '#0b0407', oro: '#e8c56b', oro2: '#fff0b8', rojo: '#8f1022' }
+
 };
 </script>
 <script>
 /* ===================== CÓDIGO ===================== */
 const $ = s => document.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, K = RM ? .25 : 1, T = (ms, f) => setTimeout(f, ms * K);
-const R = s => s.replace('{remitente}', CONFIG.remitente).replace('{destinataria}', CONFIG.destinataria);
 for (const [k, v] of Object.entries(CONFIG.colores)) document.documentElement.style.setProperty('--' + k, v);
-$('#fase1 .ftxt').textContent = CONFIG.portada.fases[0]; $('#fase2 .ftxt').textContent = CONFIG.portada.fases[1]; $('#fase3 .ftxt').textContent = CONFIG.portada.fases[2]; $('#c-s-txt').textContent = R(CONFIG.portada.subtitulo); $('#open').textContent = CONFIG.portada.boton;
+$('#fase1 .ftxt').textContent = CONFIG.portada.fases[0]; $('#fase2 .ftxt').textContent = CONFIG.portada.fases[1]; $('#fase3 .ftxt').textContent = CONFIG.portada.fases[2]; $('#c-s-txt').textContent = CONFIG.destinataria; $('#open').textContent = CONFIG.portada.boton; $('#pillTxt').textContent = CONFIG.tarjeta.textoPildora;
 $('#c-f').textContent = CONFIG.cierre.frase; $('#cred').textContent = CONFIG.credito;
-const words = (el, text, d0) => { el.style.setProperty('--d0', d0 + 's'); el.innerHTML = text.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' '); };
 const N = CONFIG.fotos.length;
 
 /* (caja 3D de la portada eliminada en la v6) */
@@ -349,66 +388,45 @@ async function save(blob, name) { if (IOS && navigator.canShare) { const f = new
   const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
 async function dl(i) { const d = bytes(i); if (!d || !d.length) return toast('No se encontró el archivo. Recarga la página.'); toast(IOS ? 'Elige «Guardar imagen» para guardarla en tu galería' : 'Descarga iniciada: ' + CONFIG.fotos[i].archivo); chime(); await save(new Blob([d], { type: 'image/png' }), CONFIG.fotos[i].archivo); }
 
-/* ---- apertura: una sola acción clara, el botón "ABRIR MI DETALLE" ----
-   450 ms destello + confeti, 1000 ms salen las fotos, 2100 ms otro destello,
-   3200 ms llega la revelación. */
-let opened = false;
-$('#open').onclick = () => openGift();
-addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ') && document.activeElement === document.body) { e.preventDefault(); openGift(); } });
-function flash(d) { const f = $('#flash'); f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 120 + d * 160); }
-function openGift() {
-  if (opened) return; opened = true; initAudio(); AC && AC.resume(); kick(); if (CONFIG.musica.activa && !musicUserOff && !musicOn) setMusic(true); document.body.classList.add('opening');
-  navigator.vibrate && navigator.vibrate([30, 40, 70]); ribbon();
-  const cx0 = W / 2, cy0 = H * .3;
-  T(450, () => { magic(); burst(cx0, cy0, 170); flash(1); });
-  T(1000, () => fly(cx0, cy0));
-  T(2100, () => { flash(3); burst(W / 2, H * .5, 90); });
-  T(3200, reveal);
+/* ---- tres diapositivas: portada -> tarjeta -> mosaico ----
+   La tarjeta se abre con el botón pequeño de la portada y ahí
+   empieza la canción, una sola vez. La pildora de la tarjeta
+   lleva al mosaico de fotos. */
+let opened = false, galleryOpened = false;
+$('#open').onclick = () => goCard();
+addEventListener('keydown', e => { if (!opened && (e.key === 'Enter' || e.key === ' ') && document.activeElement === document.body) { e.preventDefault(); goCard(); } });
+function goCard() {
+  if (opened) return; opened = true; initAudio(); AC && AC.resume(); kick(); if (CONFIG.musica.activa && !musicUserOff && !musicOn) setMusic(true);
+  navigator.vibrate && navigator.vibrate([30, 40, 70]);
+  const t = $('#tarjeta'); document.getElementById('cover').style.display = 'none'; t.classList.add('in'); scrollTo(0, 0);
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('vis')));
+  setVol();
 }
-function fly(x0, y0) { const n = Math.min(N, 5); for (let i = 0; i < n; i++) { const d = document.createElement('div'); d.className = 'fly'; const k = i - (n - 1) / 2;
-  d.style.cssText = `--x0:${x0}px;--y0:${y0}px;--x1:${W / 2 + k * Math.min(W * .21, 118)}px;--y1:${H * .26 + Math.abs(k) * 14}px;--r:${k * 9}deg;--dl:${i * .09}s`; d.innerHTML = '<img alt="" src="' + url(i) + '">'; document.body.appendChild(d); }
-  T(1400, () => document.querySelectorAll('.fly').forEach(f => f.classList.add('out'))); }
-function reveal() {
-  document.querySelectorAll('.fly').forEach(f => f.remove()); $('#cover').style.display = 'none'; const rv = $('#reveal'); rv.style.display = 'block'; rv.classList.add('in'); scrollTo(0, 0);
-  words($('#r-l'), R(CONFIG.revelacion.linea), .9); words($('#r-x'), CONFIG.revelacion.texto, 1.9);
-  $('#card').classList.add('show');
-  if (CONFIG.musica.activa && !musicUserOff && !musicOn) setMusic(true); $('#mus').classList.toggle('off', !musicOn); setVol();
-  document.body.classList.remove('opening'); setTimeout(() => $('#flash').classList.remove('on'), 50);
-  buildCarousel();
+$('#pillBtn').onclick = () => goGallery();
+function goGallery() {
+  if (galleryOpened) return; galleryOpened = true;
+  const t = $('#tarjeta'); t.classList.remove('vis');
+  setTimeout(() => { t.classList.remove('in'); }, 950);
+  document.getElementById('galBg').classList.add('on');
+  const rv = $('#reveal'); rv.style.display = 'block'; rv.classList.add('in'); scrollTo(0, 0);
+  buildMosaic();
 }
-
-/* ---- carrusel: foto grande + miniaturas para elegir ----
-   Tocar una miniatura muestra esa foto grande DENTRO del carrusel.
-   Tocar la foto grande NO abre nada: solo el botón "Ver grande" abre
-   el visor, y al cerrarlo se vuelve a la misma foto. Deslizar cambia. */
-const DLI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M6 11l6 6 6-6M5 21h14"/></svg>';
-let carIdx = 0, carBuilt = false, carIdxAtOpen = 0;
-function buildCarousel() {
-  const th = $('#thumbs'); th.innerHTML = '';
-  CONFIG.fotos.forEach((f, i) => { const b = document.createElement('button'); b.className = 'thumb'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', 'Ver ' + f.alt); b.innerHTML = '<img alt="' + f.alt + '" src="' + url(i) + '" draggable="false">'; b.onclick = () => showPhoto(i); th.appendChild(b); });
-  $('#dlBig').innerHTML = DLI + 'DESCARGAR';
-  $('#dlBig').onclick = () => dl(carIdx);
-  $('#verGrande').onclick = () => { carIdxAtOpen = carIdx; openV(carIdx); };
-  carBuilt = true; carIdx = 0; showPhoto(0, false);
-  const gal = $('#gal'); gal.style.opacity = '0'; gal.style.transform = 'translateY(28px)'; gal.style.transition = 'opacity .9s var(--ease),transform .9s var(--ease)';
-  requestAnimationFrame(() => requestAnimationFrame(() => { gal.style.opacity = '1'; gal.style.transform = 'none'; }));
+/* ---- mosaico: las 7 fotos visibles a la vez, con marco dorado ----
+   Tocar una foto abre el visor en grande; al cerrar se vuelve al
+   mosaico en la misma foto. */
+let mosaicBuilt = false;
+function buildMosaic() {
+  if (mosaicBuilt) return; mosaicBuilt = true;
+  const m = $('#mosaico');
+  CONFIG.fotos.forEach((f, i) => {
+    const b = document.createElement('button');
+    b.className = 'tile-foto' + (i === 0 ? ' big' : '');
+    b.setAttribute('aria-label', 'Ver ' + f.alt);
+    b.innerHTML = '<img alt="' + f.alt + '" src="' + url(i) + '" draggable="false">';
+    b.onclick = () => openV(i);
+    m.appendChild(b);
+  });
 }
-function showPhoto(i, anim = true) {
-  if (!carBuilt) return;
-  carIdx = ((i % N) + N) % N;
-  const img = $('#bigImg');
-  const apply = () => { img.src = url(carIdx); img.alt = CONFIG.fotos[carIdx].alt; $('#fotoNombre').textContent = 'Recuerdo ' + String(carIdx + 1).padStart(2, '0'); $('#carCount').textContent = (carIdx + 1) + ' / ' + N; [...$('#thumbs').children].forEach((t, j) => { t.classList.toggle('on', j === carIdx); if (j === carIdx) t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }); };
-  if (anim) { img.classList.add('fade'); setTimeout(() => { apply(); img.classList.remove('fade'); }, 180); } else apply();
-}
-$('#carPrev').onclick = () => showPhoto(carIdx - 1);
-$('#carNext').onclick = () => showPhoto(carIdx + 1);
-$('#gal').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') showPhoto(carIdx - 1); if (e.key === 'ArrowRight') showPhoto(carIdx + 1); });
-let dragFoto = null;
-const fg = $('#fotoGrande');
-fg.addEventListener('pointerdown', e => { if (!carBuilt) return; dragFoto = { x: e.clientX, dx: 0, t: Date.now() }; fg.style.transition = 'none'; try { fg.setPointerCapture(e.pointerId); } catch (_) {} });
-fg.addEventListener('pointermove', e => { if (!dragFoto) return; dragFoto.dx = e.clientX - dragFoto.x; fg.style.transform = 'translateX(' + (dragFoto.dx * .7).toFixed(1) + 'px)'; });
-const endFotoDrag = () => { if (!dragFoto) return; const dx = dragFoto.dx, dt = Date.now() - dragFoto.t; dragFoto = null; fg.style.transition = ''; fg.style.transform = ''; const vel = dt ? dx / dt : 0; if (Math.abs(dx) >= 40 || Math.abs(vel) > .5) showPhoto(carIdx + (dx < 0 ? 1 : -1)); /* un toque sobre la foto grande no abre el visor: solo "Ver grande" lo abre */ };
-fg.addEventListener('pointerup', endFotoDrag); fg.addEventListener('pointercancel', endFotoDrag);
 /* bento de cierre */
 document.getElementById('tileFotos').onclick = () => document.getElementById('sepg').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
 document.getElementById('tileMusica').onclick = () => setMusic(!musicOn);
@@ -418,7 +436,7 @@ document.getElementById('tileInicio').onclick = () => scrollTo({ top: 0, behavio
 let cur = 0, sc = 1, tx = 0, ty = 0, pd = 0, sx = 0, sw = 0; const ptr = new Map(), vi = $('#vi'), ap = () => vi.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
 function vt(fn) { if (!RM && document.startViewTransition) { try { document.startViewTransition(fn); return; } catch (e) {} } fn(); }
 function openV(i) { cur = (i + N) % N; const wasOpen = document.getElementById('vw').classList.contains('on'); const apply = () => { vi.src = url(cur); vi.alt = CONFIG.fotos[cur].alt; document.getElementById('vbg').style.backgroundImage = `url("${url(cur)}")`; document.getElementById('vc').textContent = (cur + 1) + ' / ' + N; sc = 1; tx = ty = 0; ap(); document.getElementById('vw').classList.add('on'); document.body.classList.add('lock'); }; if (!wasOpen) vt(apply); else apply(); chime(); }
-function closeV() { vt(() => { document.getElementById('vw').classList.remove('on'); document.body.classList.remove('lock'); }); if (carBuilt) showPhoto(carIdxAtOpen, false); }
+function closeV() { vt(() => { document.getElementById('vw').classList.remove('on'); document.body.classList.remove('lock'); }); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); }
 function zoom(f) { sc = Math.min(5, Math.max(1, sc * f)); if (sc === 1) tx = ty = 0; ap(); }
 $('#vx').onclick = closeV; $('#vp').onclick = () => openV(cur - 1); $('#vn').onclick = () => openV(cur + 1); $('#zi').onclick = () => zoom(1.4); $('#zo').onclick = () => zoom(1 / 1.4); $('#vd').onclick = () => dl(cur);
 addEventListener('keydown', e => { if (!$('#vw').classList.contains('on')) return; if (e.key === 'Escape') closeV(); if (e.key === 'ArrowLeft') openV(cur - 1); if (e.key === 'ArrowRight') openV(cur + 1); });
@@ -485,7 +503,7 @@ document.querySelectorAll('.btn:not(#open)').forEach(b => { b.addEventListener('
    Fase 1 (~1 s): "¡Prepárate," con fundido y leve ascenso.
    Fase 2 (~3.5 s): "esta sorpresa", lenta, con brillo dorado.
    Fase 3 (~6 s): "es para ti!" con la estela de luz dorada que se dibuja.
-   Después: dedicatoria (~7.6 s) y botón "ABRIR MI DETALLE" (~8.6 s).
+   Después: dedicatoria (~7.6 s) y botón pequeño (~8.6 s).
    Movimiento ambiental durante todo el rato: bombillas que parpadean lento,
    partículas doradas que flotan hacia arriba y el resplandor de la caja que
    respira. Nada brusco, todo lento y elegante. */
@@ -507,6 +525,11 @@ document.querySelectorAll('.btn:not(#open)').forEach(b => { b.addEventListener('
   T(6000, () => { fases[2].classList.add('on'); estela.classList.add('on'); });
   T(7600, () => document.getElementById('c-s').classList.add('on'));
   T(8600, () => document.getElementById('open').classList.add('on'));
+})();
+/* chispas doradas sobre la tarjeta, sutiles y lentas */
+(function () {
+  const c = document.getElementById('tarjetaChispas');
+  for (let i = 0; i < 7; i++) { const s = document.createElement('i'); s.style.cssText = 'left:' + (6 + Math.random() * 88).toFixed(1) + '%;top:' + (6 + Math.random() * 88).toFixed(1) + '%;--d:' + (Math.random() * 5).toFixed(1) + 's'; c.appendChild(s); }
 })();
 </script>
 <script>
