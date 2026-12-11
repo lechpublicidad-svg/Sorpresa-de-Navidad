@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer}
 /* dedicatoria y botón, al final de la secuencia */
 #c-s{position:absolute;left:0;right:0;top:56.5%;z-index:3;text-align:center;padding:0 18px;font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:700;font-size:min(4.9vw,19px);line-height:1.3;letter-spacing:.03em;white-space:pre-line;opacity:0;transition:opacity 1.2s var(--ease)}#c-s-txt{background:linear-gradient(180deg,#fff0b8,#e8c56b 55%,#cfa14e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(255,205,100,.45)) drop-shadow(0 1px 2px rgba(0,0,0,.5))}@media (min-width:700px){#c-s{top:56.5%;font-size:17px;line-height:1.3}}
 #c-s.on{opacity:.95}
-#open{position:absolute;left:50%;bottom:2.2%;transform:translateX(-50%);z-index:4;white-space:nowrap;opacity:0;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+#open{position:absolute;left:50%;bottom:calc(2.2% + 64px);transform:translateX(-50%);z-index:4;white-space:nowrap;opacity:0;transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
 #open.on{opacity:1}
 #open:hover{transform:translateX(-50%) translateY(-2px) scale(1.02)}
 #open:active{transform:translateX(-50%) scale(.97)}
@@ -83,15 +83,7 @@ button{font:inherit;cursor:pointer}
 @keyframes sec-in{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @supports (animation-timeline: view()){
  #sepg{animation:sec-in .9s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 55%}
- .close{animation:sec-in .9s var(--ease) both;animation-timeline:view();animation-range:entry 0% entry 35%}
 }
-/* bento de cierre */
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin:34px auto 0}
-.tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px 14px;border-radius:18px;border:1px solid rgba(232,197,107,.3);background:rgba(255,255,255,.05);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);color:var(--oro2);font:500 12px Jost;letter-spacing:.08em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .3s var(--spring),border-color .3s var(--ease),background .3s var(--ease)}
-.tile b{font:600 26px "Cormorant Garamond",serif;color:var(--oro);line-height:1}
-.tile:hover{transform:translateY(-3px);border-color:rgba(232,197,107,.6);background:rgba(255,255,255,.09)}
-.tile.off{opacity:.55}
-.tile.off b{color:rgba(232,197,107,.5)}
 /* microinteracciones: respuesta al toque y foco visible */
 .btn:active,.dot:active,.ib:active,.tile:active{transform:scale(.94)}
 .btn:focus-visible,.dot:focus-visible,.tile:focus-visible,.ib:focus-visible{outline:2px solid var(--oro2);outline-offset:3px}
@@ -162,18 +154,35 @@ button{font:inherit;cursor:pointer}
 
 
 
-/* cierre y pie */
-.close{margin-top:clamp(70px,12vh,110px)}.heart{width:60px;margin:0 auto 22px;animation:hb 1.8s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(232,197,107,.8))}@keyframes hb{10%,50%{transform:scale(1.15)}30%,70%{transform:none}}
-.close p{font-size:clamp(24px,5.6vw,34px);line-height:1.3;max-width:620px;margin:0 auto;text-wrap:balance}.close .btn{margin-top:36px}.close p.cred{margin-top:56px;font-size:9px;letter-spacing:.1em;color:rgba(255,255,255,.55);text-shadow:0 1px 8px rgba(0,0,0,.55);white-space:nowrap;text-align:center}
+/* cierre de una sola vez (overlay) y pie fijo siempre visible */
+.heart{width:60px;margin:0 auto 22px;animation:hb 1.8s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(232,197,107,.8))}@keyframes hb{10%,50%{transform:scale(1.15)}30%,70%{transform:none}}
+#cierreOv{position:fixed;inset:0;z-index:75;display:flex;padding:20px 20px 48px;background:rgba(5,2,3,.72);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);opacity:0;visibility:hidden;transition:opacity .8s var(--ease),visibility 0s linear .8s}
+#cierreOv.on{opacity:1;visibility:visible;transition:opacity .8s var(--ease)}
+.cierre-tarjeta{position:relative;width:100%;max-width:560px;margin:auto;max-height:calc(100svh - 68px);overflow-y:auto;text-align:center;padding:clamp(34px,6vw,54px) clamp(22px,5vw,44px) clamp(26px,4vw,36px);background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(232,197,107,.28);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);opacity:0;transform:translateY(26px) scale(.985);transition:opacity .9s var(--ease) .1s,transform .9s var(--ease) .1s}
+#cierreOv.on .cierre-tarjeta{opacity:1;transform:none}
+.cierre-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,197,107,.4);background:rgba(11,4,7,.5);color:var(--oro2);font-size:16px;line-height:1}
+.cierre-frase{font-size:clamp(24px,5.6vw,32px);line-height:1.3;max-width:520px;margin:0 auto;text-wrap:balance}
+.cierre-ahora{margin-top:22px;font:500 15px Jost,system-ui,sans-serif;letter-spacing:.08em;color:#f3d894}
+.cierre-btn{margin-top:20px;padding:12px 24px;min-height:46px;font-size:12.5px;letter-spacing:.06em;animation:shine 3.4s linear infinite,cierrePulso 2.8s ease-in-out infinite}
+@keyframes cierrePulso{0%,100%{box-shadow:0 10px 34px rgba(232,197,107,.3),0 0 0 0 rgba(255,210,110,0)}50%{box-shadow:0 10px 34px rgba(232,197,107,.45),0 0 26px 7px rgba(255,210,110,.45)}}
+/* pie fijo: siempre visible, en todas las pantallas, una sola línea, pequeño y sutil */
+.pie-fijo{position:fixed;left:0;right:0;bottom:0;z-index:90;text-align:center;font-size:clamp(8px,2.2vw,9px);letter-spacing:.1em;line-height:1.2;color:rgba(255,255,255,.55);text-shadow:0 1px 8px rgba(0,0,0,.55);white-space:nowrap;cursor:pointer;padding:5px 8px max(5px,env(safe-area-inset-bottom));text-decoration:underline rgba(255,255,255,.16);text-underline-offset:2px}
+.pie-fijo:hover,.pie-fijo:active{color:rgba(255,255,255,.85)}
+/* burbuja de la oferta: mismo tamaño y estilo que el pie (9px, sutil, dorada) */
+.burbuja-pie{position:fixed;left:0;right:0;bottom:26px;margin-left:auto;margin-right:auto;width:fit-content;z-index:95;max-width:min(60vw,300px);text-align:center;font-size:clamp(8px,2.2vw,9px);letter-spacing:.03em;line-height:1.45;color:rgba(255,240,184,.75);text-shadow:0 1px 8px rgba(0,0,0,.55);background:rgba(11,4,7,.55);border:1px solid rgba(232,197,107,.28);border-radius:999px;padding:7px 8px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s linear .5s,bottom .5s var(--ease)}
+.burbuja-pie.on{opacity:1;visibility:visible;transition:opacity .5s var(--ease),bottom .5s var(--ease)}
+.burbuja-pie:active{color:rgba(255,240,184,1)}
+/* en la tarjeta (diapositiva 2) la burbuja sube por encima de la píldora: la píldora empieza al 80.4% de la altura, así que la burbuja queda 10px por encima de su borde superior y no la tapa nunca */
+.burbuja-pie.alta{bottom:calc(19.6svh + 10px)}
 
 /* sonido */
-#snd{position:fixed;left:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:4px;background:rgba(11,4,7,.72);border:1px solid rgba(232,197,107,.4);border-radius:999px;padding:4px;backdrop-filter:blur(10px)}#snd button{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--oro);font-size:19px}#snd button.off{opacity:.4}
+#snd{position:fixed;left:14px;bottom:max(30px,env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:4px;background:rgba(11,4,7,.72);border:1px solid rgba(232,197,107,.4);border-radius:999px;padding:4px;backdrop-filter:blur(10px)}#snd button{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--oro);font-size:19px}#snd button.off{opacity:.4}
 #sp{display:none;align-items:center;gap:2px;padding-right:10px}#snd.open #sp{display:flex}#vol{width:84px;accent-color:var(--oro)}
 
 /* visor */
 #vw{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;touch-action:none;background:#050203}#vw.on{display:flex}#vbg{position:absolute;inset:-10%;background:center/cover;filter:blur(50px) brightness(.4) saturate(1.4);z-index:0}
 .vt{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top)) 16px 6px}#vs{position:relative;z-index:1;flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:grab}#vi{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none;will-change:transform;box-shadow:0 30px 80px #000}
-.vb{position:relative;z-index:2;padding:10px 14px max(16px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.ib{width:50px;height:50px;border-radius:50%;border:1px solid var(--oro);background:rgba(11,4,7,.5);color:var(--oro2);font-size:24px;backdrop-filter:blur(6px)}.vn{position:absolute;top:50%;margin-top:-25px;z-index:3}#vp{left:8px}#vn{right:8px}
+.vb{position:relative;z-index:2;padding:10px 14px max(80px,env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.ib{width:50px;height:50px;border-radius:50%;border:1px solid var(--oro);background:rgba(11,4,7,.5);color:var(--oro2);font-size:24px;backdrop-filter:blur(6px)}.vn{position:absolute;top:50%;margin-top:-25px;z-index:3}#vp{left:8px}#vn{right:8px}
 
 #vw.on{animation:vwIn .45s var(--ease) both}
 @keyframes vwIn{from{opacity:0}to{opacity:1}}
@@ -290,7 +299,6 @@ button{font:inherit;cursor:pointer}
  </header>
  <div class="sep" id="sepg">✦</div>
  <div class="mosaico" id="mosaico" aria-label="Mosaico de fotografías"></div>
- <div class="close" id="close"><svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".6" stop-color="#e8c56b"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs><path fill="url(#hg)" d="M12 21C5 15 1 11.5 1 7.2 1 4 3.5 2 6.2 2c2.3 0 4.2 1.3 5.8 3.5C13.6 3.3 15.5 2 17.8 2 20.5 2 23 4 23 7.2 23 11.5 19 15 12 21z"/></svg><p class="serif" id="c-f"></p><div class="bento"><button type="button" class="tile" id="tileFotos"><b>7</b><span>recuerdos</span></button><button type="button" class="tile" id="tileMusica"><b>♫</b><span>La canción</span></button><button type="button" class="tile" id="tileInicio"><b>↑</b><span>Volver al inicio</span></button></div><p class="cred" id="cred"></p></div>
 </section>
 
 <div id="sh">🔊 Toca la pantalla para activar el sonido</div>
@@ -301,6 +309,17 @@ button{font:inherit;cursor:pointer}
  <div id="vs"><img id="vi" alt="" draggable="false"></div>
  <button class="ib vn" id="vp" aria-label="Anterior">‹</button><button class="ib vn" id="vn" aria-label="Siguiente">›</button>
  <div class="vb"><button class="ib" id="zo" aria-label="Reducir">−</button><button class="btn" id="vd">DESCARGAR EN ALTA CALIDAD</button><button class="ib" id="zi" aria-label="Ampliar">+</button></div></div>
+ <div id="cierreOv" role="dialog" aria-modal="true" aria-label="Cierre del detalle">
+  <div class="cierre-tarjeta">
+   <button class="cierre-x" id="cierreX" aria-label="Cerrar">✕</button>
+   <svg class="heart" viewBox="0 0 24 22" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".6" stop-color="#e8c56b"/><stop offset="1" stop-color="#b8892f"/></linearGradient></defs><path fill="url(#hg)" d="M12 21C5 15 1 11.5 1 7.2 1 4 3.5 2 6.2 2c2.3 0 4.2 1.3 5.8 3.5C13.6 3.3 15.5 2 17.8 2 20.5 2 23 4 23 7.2 23 11.5 19 15 12 21z"/></svg>
+   <p class="serif cierre-frase" id="cierre-frase"></p>
+   <p class="cierre-ahora">Ahora puedes descargar tus fotografías</p>
+   <button class="btn cierre-btn" id="cierreBtn">Regresa y descarga tus fotografías</button>
+  </div>
+ </div>
+ <div id="pieFijo" class="pie-fijo" role="button" tabindex="0" aria-label="Oferta: sesión fotográfica personalizada. Toca para verla."></div>
+ <div id="burbujaPie" class="burbuja-pie" role="button" tabindex="0" aria-label="Abrir WhatsApp para pedir la sesión fotográfica"></div>
 
 <div id="toast"></div>
 
@@ -314,6 +333,7 @@ const CONFIG = {
   cierre: { frase: 'Los mejores detalles no siempre vienen envueltos. Algunos se convierten en recuerdos para toda la vida.' },
   fotos: [ { archivo: 'recuerdo-1.png', alt: 'Fotografía 1' }, { archivo: 'recuerdo-2.png', alt: 'Fotografía 2' }, { archivo: 'recuerdo-3.png', alt: 'Fotografía 3' }, { archivo: 'recuerdo-4.png', alt: 'Fotografía 4' }, { archivo: 'recuerdo-5.png', alt: 'Fotografía 5' }, { archivo: 'recuerdo-6.png', alt: 'Fotografía 6' }, { archivo: 'recuerdo-7.png', alt: 'Fotografía 7' } ],
   credito: 'Desarrollado por @lechpublicidad / W+34610735953',
+  oferta: { pregunta: '¿Te gustaría tener una sesión fotográfica personalizada para ti o para regalar? Contáctanos.', whatsapp: '34610735953', mensaje: 'Hola, quiero pedir mi sesión fotográfica personalizada.' },
   musica: { activa: true, volumen: 0.15 },
   colores: { f1: '#4a0a18', f2: '#0b0407', oro: '#e8c56b', oro2: '#fff0b8', rojo: '#8f1022' }
 
@@ -325,7 +345,7 @@ const $ = s => document.querySelector(s);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, K = RM ? .25 : 1, T = (ms, f) => setTimeout(f, ms * K);
 for (const [k, v] of Object.entries(CONFIG.colores)) document.documentElement.style.setProperty('--' + k, v);
 $('#fase1 .ftxt').textContent = CONFIG.portada.fases[0]; $('#fase2 .ftxt').textContent = CONFIG.portada.fases[1]; $('#fase3 .ftxt').textContent = CONFIG.portada.fases[2]; $('#c-s-txt').textContent = CONFIG.destinataria; $('#open').textContent = CONFIG.portada.boton; $('#pillTxt').textContent = CONFIG.tarjeta.textoPildora;
-$('#c-f').textContent = CONFIG.cierre.frase; $('#cred').textContent = CONFIG.credito;
+ $('#cierre-frase').textContent = CONFIG.cierre.frase; $('#pieFijo').textContent = CONFIG.credito; $('#burbujaPie').textContent = CONFIG.oferta.pregunta;
 const N = CONFIG.fotos.length;
 
 /* (caja 3D de la portada eliminada en la v6) */
@@ -445,16 +465,52 @@ function buildMosaic() {
     m.appendChild(b);
   });
 }
-/* bento de cierre */
-document.getElementById('tileFotos').onclick = () => document.getElementById('sepg').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
-document.getElementById('tileMusica').onclick = () => setMusic(!musicOn);
-document.getElementById('tileInicio').onclick = () => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+/* ---- cierre: aparece UNA sola vez cuando Johana ha visto las 7 fotos ----
+   Una foto cuenta como vista al abrirse en el visor (tocar o deslizar).
+   Al cerrar el visor con las 7 vistas, sale el cierre: el mensaje, el
+   botón pequeño animado para volver al mosaico y descargar. Solo una vez. */
+const vistas = new Set(); let cierreMostrado = false;
+function mostrarCierre() { if (cierreMostrado || vistas.size < N) return; cierreMostrado = true; const ov = document.getElementById('cierreOv'); ov.classList.add('on'); document.body.classList.add('lock'); }
+function ocultarCierre() { const ov = document.getElementById('cierreOv'); ov.classList.remove('on'); document.body.classList.remove('lock'); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); }
+document.getElementById('cierreBtn').onclick = ocultarCierre;
+document.getElementById('cierreX').onclick = ocultarCierre;
+document.getElementById('cierreOv').addEventListener('click', e => { if (e.target === document.getElementById('cierreOv')) ocultarCierre(); });
+/* ---- pie fijo interactivo: un toque muestra la burbuja, dos toques abren WhatsApp ----
+   Un solo toque NUNCA abre WhatsApp: muestra la burbuja sutil con la oferta, que se
+   esconde sola a los ~5 s o al tocar en otro sitio. El doble toque (o tocar la
+   burbuja) abre WhatsApp con el mensaje ya escrito. */
+const pie = document.getElementById('pieFijo');
+const burbuja = document.getElementById('burbujaPie');
+const WA_URL = 'https://wa.me/' + CONFIG.oferta.whatsapp + '?text=' + encodeURIComponent(CONFIG.oferta.mensaje);
+let burbujaT = null, pieTapT = null, pieSwipe = false, pieTouchXY = null, ignorarClicHasta = 0;
+/* La burbuja sube por encima de la píldora solo en la tarjeta (diapositiva 2). Se sincroniza con un observador de la clase de #tarjeta (cubre goCard, goGallery y cambios directos) y también al mostrar la burbuja. */
+function syncBurbujaAlta() { burbuja.classList.toggle('alta', document.getElementById('tarjeta').classList.contains('in')); }
+new MutationObserver(syncBurbujaAlta).observe(document.getElementById('tarjeta'), { attributes: true, attributeFilter: ['class'] });
+syncBurbujaAlta();
+function mostrarBurbuja() { syncBurbujaAlta(); burbuja.classList.add('on'); clearTimeout(burbujaT); burbujaT = setTimeout(ocultarBurbuja, 5000); }
+function ocultarBurbuja() { burbuja.classList.remove('on'); clearTimeout(burbujaT); }
+function abrirWhatsApp() { ocultarBurbuja(); window.open(WA_URL, '_blank'); }
+pie.addEventListener('touchstart', e => { const t = e.touches[0]; pieTouchXY = { x: t.clientX, y: t.clientY }; pieSwipe = false; }, { passive: true });
+pie.addEventListener('touchmove', e => { if (!pieTouchXY) return; const t = e.touches[0]; if (Math.abs(t.clientX - pieTouchXY.x) > 10 || Math.abs(t.clientY - pieTouchXY.y) > 10) { pieSwipe = true; ignorarClicHasta = Date.now() + 400; mostrarBurbuja(); } }, { passive: true });
+pie.addEventListener('click', () => {
+  if (Date.now() < ignorarClicHasta) return;
+  if (pieSwipe) { pieSwipe = false; return; }
+  if (pieTapT) { clearTimeout(pieTapT); pieTapT = null; abrirWhatsApp(); return; }
+  pieTapT = setTimeout(() => { pieTapT = null; mostrarBurbuja(); }, 300);
+});
+burbuja.addEventListener('click', abrirWhatsApp);
+document.addEventListener('click', e => {
+  if (Date.now() < ignorarClicHasta) return;
+  if (burbuja.classList.contains('on') && !burbuja.contains(e.target) && e.target !== pie) { clearTimeout(pieTapT); pieTapT = null; ocultarBurbuja(); }
+}, true);
+pie.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrarBurbuja(); } });
+burbuja.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirWhatsApp(); } });
 
 /* ---- visor: zoom, arrastre, pellizco y deslizar ---- */
 let cur = 0, sc = 1, tx = 0, ty = 0, pd = 0, sx = 0, sw = 0; const ptr = new Map(), vi = $('#vi'), ap = () => vi.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
 function vt(fn) { if (!RM && document.startViewTransition) { try { document.startViewTransition(fn); return; } catch (e) {} } fn(); }
-function openV(i) { cur = (i + N) % N; const wasOpen = document.getElementById('vw').classList.contains('on'); const apply = () => { vi.src = url(cur); vi.alt = CONFIG.fotos[cur].alt; document.getElementById('vbg').style.backgroundImage = `url("${url(cur)}")`; document.getElementById('vc').textContent = (cur + 1) + ' / ' + N; sc = 1; tx = ty = 0; ap(); document.getElementById('vw').classList.add('on'); document.body.classList.add('lock'); }; if (!wasOpen) vt(apply); else apply(); chime(); }
-function closeV() { vt(() => { document.getElementById('vw').classList.remove('on'); document.body.classList.remove('lock'); }); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); }
+function openV(i) { cur = (i + N) % N; const wasOpen = document.getElementById('vw').classList.contains('on'); const apply = () => { vistas.add(cur); vi.src = url(cur); vi.alt = CONFIG.fotos[cur].alt; document.getElementById('vbg').style.backgroundImage = `url("${url(cur)}")`; document.getElementById('vc').textContent = (cur + 1) + ' / ' + N; sc = 1; tx = ty = 0; ap(); document.getElementById('vw').classList.add('on'); document.body.classList.add('lock'); }; if (!wasOpen) vt(apply); else apply(); chime(); }
+function closeV() { vt(() => { document.getElementById('vw').classList.remove('on'); document.body.classList.remove('lock'); }); const t = document.querySelectorAll('.mosaico .tile-foto')[cur]; if (t) t.scrollIntoView({ block: 'nearest' }); if (!cierreMostrado && vistas.size >= N) T(500, mostrarCierre); }
 function zoom(f) { sc = Math.min(5, Math.max(1, sc * f)); if (sc === 1) tx = ty = 0; ap(); }
 $('#vx').onclick = closeV; $('#vp').onclick = () => openV(cur - 1); $('#vn').onclick = () => openV(cur + 1); $('#zi').onclick = () => zoom(1.4); $('#zo').onclick = () => zoom(1 / 1.4); $('#vd').onclick = () => dl(cur);
 addEventListener('keydown', e => { if (!$('#vw').classList.contains('on')) return; if (e.key === 'Escape') closeV(); if (e.key === 'ArrowLeft') openV(cur - 1); if (e.key === 'ArrowRight') openV(cur + 1); });
