@@ -331,7 +331,7 @@ const CONFIG = {
   portada: { fases: ['¡Prepárate,', 'esta sorpresa', 'es para ti!'], boton: 'Toca Aquí Para Continuar' },
   tarjeta: { textoPildora: 'Toca aquí para ver tu detalle' },
   cierre: { frase: 'Los mejores detalles no siempre vienen envueltos. Algunos se convierten en recuerdos para toda la vida.' },
-  fotos: [ { archivo: 'recuerdo-1.png', alt: 'Fotografía 1' }, { archivo: 'recuerdo-2.png', alt: 'Fotografía 2' }, { archivo: 'recuerdo-3.png', alt: 'Fotografía 3' }, { archivo: 'recuerdo-4.png', alt: 'Fotografía 4' }, { archivo: 'recuerdo-5.png', alt: 'Fotografía 5' }, { archivo: 'recuerdo-6.png', alt: 'Fotografía 6' }, { archivo: 'recuerdo-7.png', alt: 'Fotografía 7' } ],
+  fotos: [ { archivo: 'recuerdo-1.png', alt: 'Fotografía 1' }, { archivo: 'recuerdo-2.png', alt: 'Fotografía 2' }, { archivo: 'recuerdo-3.png', alt: 'Fotografía 3' }, { archivo: 'recuerdo-4.png', alt: 'Fotografía 4' }, { archivo: 'recuerdo-5.png', alt: 'Fotografía 5' }, { archivo: 'recuerdo-6.png', alt: 'Fotografía 6' }, { archivo: 'recuerdo-7.png', alt: 'Fotografía 7' }, { archivo: 'recuerdo-8.png', alt: 'Fotografía 8' }, { archivo: 'recuerdo-9.png', alt: 'Fotografía 9' } ],
   credito: 'Desarrollado por @lechpublicidad / W+34610735953',
   oferta: { pregunta: '¿Te gustaría tener una sesión fotográfica personalizada para ti o para regalar? Contáctanos.', whatsapp: '34610735953', mensaje: 'Hola, quiero pedir mi sesión fotográfica personalizada.' },
   musica: { activa: true, volumen: 0.15 },
@@ -417,14 +417,17 @@ function kick() { if (started) return; initAudio(); if (!AC) { started = true; $
 ['pointerdown', 'touchend', 'click', 'keydown'].forEach(e => addEventListener(e, kick, { passive: true })); kick(); T(3200, () => { if (!started) $('#sh').classList.add('on'); });
 
 /* ---- fotos (se descodifican solo al abrir el detalle) ---- */
+/* Fotos 8 y 9: archivos aparte (foto-8.jpg, foto-9.jpg), no incrustadas en
+   base64, para no superar el límite de 25 MiB de GitHub. */
+const FOTOS_URL = { 7: 'foto-8.jpg', 8: 'foto-9.jpg' };
 const cache = [], urls = [];
 function bytes(i) { if (cache[i]) return cache[i]; const s = atob(window.FOTOS[i]), u = new Uint8Array(s.length); for (let j = 0; j < s.length; j++) u[j] = s.charCodeAt(j); return cache[i] = u; }
-function url(i) { if (!urls[i]) urls[i] = URL.createObjectURL(new Blob([bytes(i)], { type: 'image/png' })); return urls[i]; }
+function url(i) { if (FOTOS_URL[i]) return FOTOS_URL[i]; if (!urls[i]) urls[i] = URL.createObjectURL(new Blob([bytes(i)], { type: 'image/png' })); return urls[i]; }
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3200); }
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 async function save(blob, name) { if (IOS && navigator.canShare) { const f = new File([blob], name, { type: blob.type }); if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } } }
   const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
-async function dl(i) { const d = bytes(i); if (!d || !d.length) return toast('No se encontró el archivo. Recarga la página.'); toast(IOS ? 'Elige «Guardar imagen» para guardarla en tu galería' : 'Descarga iniciada: ' + CONFIG.fotos[i].archivo); chime(); await save(new Blob([d], { type: 'image/png' }), CONFIG.fotos[i].archivo); }
+async function dl(i) { if (FOTOS_URL[i]) { toast(IOS ? 'Elige «Guardar imagen» para guardarla en tu galería' : 'Descarga iniciada: ' + CONFIG.fotos[i].archivo); chime(); try { const r = await fetch(FOTOS_URL[i]); if (!r.ok) throw 0; await save(await r.blob(), CONFIG.fotos[i].archivo); } catch (e) { toast('No se encontró el archivo. Recarga la página.'); } return; } const d = bytes(i); if (!d || !d.length) return toast('No se encontró el archivo. Recarga la página.'); toast(IOS ? 'Elige «Guardar imagen» para guardarla en tu galería' : 'Descarga iniciada: ' + CONFIG.fotos[i].archivo); chime(); await save(new Blob([d], { type: 'image/png' }), CONFIG.fotos[i].archivo); }
 
 /* ---- tres diapositivas: portada -> tarjeta -> mosaico ----
    La tarjeta se abre con el botón pequeño de la portada y ahí
@@ -449,7 +452,7 @@ function goGallery() {
   const rv = $('#reveal'); rv.style.display = 'block'; rv.classList.add('in'); scrollTo(0, 0);
   buildMosaic();
 }
-/* ---- mosaico: las 7 fotos visibles a la vez, con marco dorado ----
+/* ---- mosaico: las 9 fotos visibles a la vez, con marco dorado ----
    Tocar una foto abre el visor en grande; al cerrar se vuelve al
    mosaico en la misma foto. */
 let mosaicBuilt = false;
@@ -465,9 +468,9 @@ function buildMosaic() {
     m.appendChild(b);
   });
 }
-/* ---- cierre: aparece UNA sola vez cuando Johana ha visto las 7 fotos ----
+/* ---- cierre: aparece UNA sola vez cuando Johana ha visto las 9 fotos ----
    Una foto cuenta como vista al abrirse en el visor (tocar o deslizar).
-   Al cerrar el visor con las 7 vistas, sale el cierre: el mensaje, el
+   Al cerrar el visor con las 9 vistas, sale el cierre: el mensaje, el
    botón pequeño animado para volver al mosaico y descargar. Solo una vez. */
 const vistas = new Set(); let cierreMostrado = false;
 function mostrarCierre() { if (cierreMostrado || vistas.size < N) return; cierreMostrado = true; const ov = document.getElementById('cierreOv'); ov.classList.add('on'); document.body.classList.add('lock'); }
